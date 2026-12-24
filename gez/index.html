@@ -78,6 +78,7 @@ dialog::backdrop { background: rgb(10 24 48 / .6); }
 const AD = { ogrenci: "Öğrenci", danisman: "Danışman", ogretim: "Öğretim Elemanı", komisyon: "Komisyon", baskan: "Bölüm Başkanı", kalite: "Kalite Sorumlusu", yonetici: "Sistem Yöneticisi" };
 const $ = s => document.querySelector(s), ekran = $("#ekran"), telefon = matchMedia("(max-width: 759px)");
 let V = null, simdi = "", sira = 0, ipucuZaman = 0;
+if (self !== top) $("#cubuk > a").hidden = true;   // başka sayfanın içinde açıldıysa
 const cihaz = () => telefon.matches ? "m" : "d", resim = d => `g/${d}.webp`;
 const konum = () => { const [r, ...k] = decodeURIComponent(location.hash.slice(1)).split("/"); const rol = V[r] ? r : "ogrenci"; return [rol, V[r] && k.length ? "/" + k.join("/") : V[rol].ana]; };
 const adres = (rol, yol) => "#" + rol + yol;
