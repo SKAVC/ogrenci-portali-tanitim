@@ -23,7 +23,7 @@ body { font: 400 17px/1.5 Onest, system-ui, sans-serif; color: var(--metin); bac
 h1, h2 { font-family: Newsreader, Georgia, serif; font-weight: 500; letter-spacing: -.015em; }
 
 /* Raf bandı: gece zemin, üstünde kitaplar, altında altın raf */
-.bant { background: var(--gece); color: #fff; }
+.bant { overflow-x: clip; background: var(--gece); color: #fff; }
 .bas { padding: 34px 0 26px; }
 h1 { font-size: clamp(54px, 15vw, 96px); line-height: .95; }
 .bas p { margin-top: 14px; max-width: 34ch; font-size: 18px; color: #C9D4E5; }
@@ -88,6 +88,7 @@ li.secili .kunye { background: #fff; box-shadow: 0 0 0 2px var(--altin); }
   .ilk .kitap { animation: dikil .55s cubic-bezier(.2, .9, .3, 1.15) backwards; animation-delay: calc(var(--i) * 60ms + 120ms); }
   @keyframes dikil { from { transform: translateX(26px) rotate(14deg); opacity: 0; } }
 }
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .kitap, .kunye { transition: none; } }
 </style>
 </head>

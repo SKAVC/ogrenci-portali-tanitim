@@ -78,7 +78,7 @@ h1 { font-size: clamp(58px, 8.2vw, 112px); line-height: .92; }
 .yapim .buyuk { max-width: 27ch; }
 .yapim dl { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 32px; margin-top: 52px; }
 .yapim dt, .yapim dd { padding: 20px 0; border-top: 1px solid #CBD6E5; } .yapim dt { font-weight: 600; color: #0E2747; } .yapim dd { max-width: 66ch; }
-.yapim dd a { font-weight: 600; color: var(--lacivert); text-decoration-color: var(--altin); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.yapim dd a { padding-block: 11px; font-weight: 600; color: var(--lacivert); text-decoration-color: var(--altin); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 footer { background: var(--gece); color: var(--acik); font-size: 16px; padding: 36px 0 44px; }
 footer b { color: #fff; font-size: 18px; } footer p + p { margin-top: 8px; max-width: 80ch; }
 
@@ -94,6 +94,7 @@ footer b { color: #fff; font-size: 18px; } footer p + p { margin-top: 8px; max-w
   .karar li { padding: 0 0 34px 38px; } .karar li:last-child { padding-bottom: 0; } .karar li::before { left: -20px; top: -3px; }
   .yapim dl { grid-template-columns: 1fr; margin-top: 36px; } .yapim dt { padding-bottom: 0; } .yapim dd { border-top: 0; padding-top: 4px; }
 }
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
