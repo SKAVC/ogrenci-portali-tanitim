@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <title>Siteyi Gezin | Öğrenci Portalı Projesi</title>
 <meta name="description" content="Kerim AVCI'nın öğrenci portalı projesinde, ekran görüntüleri üzerinden yedi kullanıcının gözünden gezinti.">
-<link rel="icon" href="../gorsel/baykus.webp">
+<link rel="icon" href="../gorsel/baykus-duz.svg">
 <style>
 @font-face { font-family: Onest; font-weight: 100 900; font-display: swap; src: url(../yazi/onest-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F; }
 @font-face { font-family: Onest; font-weight: 100 900; font-display: swap; src: url(../yazi/onest-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-0130, U+0132-02BA; }
@@ -38,7 +38,7 @@ button { cursor: pointer; }
 .altmenu { position: sticky; bottom: 0; z-index: 4; box-shadow: 0 -1px 0 #C9D4E5; }
 .altmenu img { display: block; width: 100%; height: auto; }
 .sor { position: fixed; right: 24px; bottom: 24px; z-index: 6; display: flex; align-items: center; gap: 10px; padding: 7px 20px 7px 8px; border: 2px solid var(--altin); border-radius: 40px; background: var(--lacivert); color: #fff; font-weight: 600; }
-.sor img { width: 42px; height: 46px; object-fit: contain; }
+.sor img { width: 44px; height: 44px; padding: 4px; border-radius: 50%; background: #fff; }
 .sor:hover { background: #16365F; }
 .ipucu { position: fixed; left: 50%; bottom: 26px; z-index: 6; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); padding: 12px 20px; border-radius: 12px; background: var(--gece); color: #fff; font-weight: 500; transition: opacity .3s; pointer-events: none; }
 .ipucu[hidden] { display: block; opacity: 0; }
@@ -67,7 +67,7 @@ dialog::backdrop { background: rgb(10 24 48 / .6); }
 </header>
 <main id="ekran" aria-live="polite"></main>
 <nav class="altmenu" id="altmenu" aria-label="Alt menü" hidden></nav>
-<button class="sor" id="sor" type="button"><img src="../gorsel/baykus.webp" alt=""><span>Ne Arıyorsunuz?</span></button>
+<button class="sor" id="sor" type="button"><img src="../gorsel/baykus-duz.svg" alt=""><span>Ne Arıyorsunuz?</span></button>
 <p class="ipucu" id="ipucu" role="status" hidden></p>
 <dialog id="kart" aria-label="Öğrenci kartı"><button class="kapat" type="button" aria-label="Kapat">✕</button><img alt="Öğrenci kartı: deneme kaydı"></dialog>
 <dialog id="asistan" aria-label="Kampüs Asistanı"><div class="ic"><button class="kapat" type="button" aria-label="Kapat">✕</button><div class="kutu"><img alt=""></div><div class="sorular"></div></div></dialog>
