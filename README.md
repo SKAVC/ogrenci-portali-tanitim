@@ -2,11 +2,11 @@
 
 [![Tanıtım sayfası: baykuş maskotun çevresinde beş ajan](gorsel/kapak.png)](https://skavc.github.io/ogrenci-portali-tanitim/)
 
-**[Projeyi gezin](https://skavc.github.io/ogrenci-portali-tanitim/)** ya da [kaynakçaya bakın](https://skavc.github.io/ogrenci-portali-tanitim/kaynakca/).
+**[Siteyi gezin](https://skavc.github.io/ogrenci-portali-tanitim/gez/)**, [tanıtım sayfasını açın](https://skavc.github.io/ogrenci-portali-tanitim/) ya da [kaynakçaya bakın](https://skavc.github.io/ogrenci-portali-tanitim/kaynakca/).
 
 Bilgisayar Programcılığı öğrenci projesi, 2026. Geliştiren: Kerim AVCI.
 
-Bu depoda yalnız tanıtım sayfası ve kaynakça var. **Projenin kaynak kodu burada değil**, özel bir depoda duruyor.
+Bu depoda yalnız tanıtım sayfası, ekran görüntülerinden oluşan gezinti ve kaynakça var. **Projenin kaynak kodu burada değil**, özel bir depoda duruyor.
 
 ## Telif
 

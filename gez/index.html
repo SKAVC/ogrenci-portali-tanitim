@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A1830">
+<meta name="robots" content="noindex">
+<title>Siteyi Gezin | Öğrenci Portalı Projesi</title>
+<meta name="description" content="Kerim AVCI'nın öğrenci portalı projesinde, ekran görüntüleri üzerinden yedi kullanıcının gözünden gezinti.">
+<link rel="icon" href="../gorsel/baykus.webp">
+<style>
+@font-face { font-family: Onest; font-weight: 100 900; font-display: swap; src: url(../yazi/onest-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F; }
+@font-face { font-family: Onest; font-weight: 100 900; font-display: swap; src: url(../yazi/onest-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-0130, U+0132-02BA; }
+:root { --gece: #0A1830; --lacivert: #1D4677; --altin: #C8963E; --acik-altin: #E9C77E; --acik: #C9D4E5; --cubuk: 56px; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scrollbar-gutter: stable; }
+body { font: 400 16px/1.5 Onest, system-ui, sans-serif; background: #DCE4EE; color: #1C2A3E; -webkit-text-size-adjust: 100%; }
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--altin); outline-offset: 2px; }
+.cubuk { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 20px; height: var(--cubuk); padding: 0 20px; background: var(--gece); color: #fff; }
+.cubuk > a { flex: none; color: var(--acik-altin); font-weight: 600; text-underline-offset: 4px; }
+.roller { display: flex; gap: 4px; margin-left: auto; }
+.roller button { padding: 8px 13px; border: 0; border-radius: 8px; background: none; color: var(--acik); font-weight: 500; font-size: 15px; white-space: nowrap; }
+.roller button:hover { color: #fff; background: #16365F; }
+.roller button[aria-pressed="true"] { background: var(--altin); color: var(--gece); font-weight: 600; }
+.cubuk label { display: none; margin-left: auto; min-width: 0; }
+.cubuk select { max-width: 100%; height: 40px; padding: 0 10px; border: 2px solid var(--altin); border-radius: 8px; background: #16365F; color: #fff; font-weight: 600; }
+.cubuk.cagir .roller, .cubuk.cagir select { animation: cagir .5s 2; border-radius: 8px; }
+@keyframes cagir { 50% { box-shadow: 0 0 0 4px var(--altin); } }
+#ekran, .altmenu { overflow: clip; }
+#ekran { position: relative; width: 100%; max-width: 1440px; margin: 0 auto; background: #F2F5FA; min-height: calc(100vh - var(--cubuk)); }
+#ekran img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+#ekran a, .altmenu a { position: absolute; border-radius: 8px; -webkit-tap-highlight-color: rgb(200 150 62 / .25); }
+#ekran a:hover { box-shadow: 0 0 0 2px var(--altin); }
+#ekran.goster a { box-shadow: 0 0 0 2px var(--altin); background: rgb(200 150 62 / .16); }
+#ekran a { transition: background-color .25s, box-shadow .25s; }
+.altmenu { position: sticky; bottom: 0; z-index: 4; box-shadow: 0 -1px 0 #C9D4E5; }
+.altmenu img { display: block; width: 100%; height: auto; }
+.sor { position: fixed; right: 24px; bottom: 24px; z-index: 6; display: flex; align-items: center; gap: 10px; padding: 7px 20px 7px 8px; border: 2px solid var(--altin); border-radius: 40px; background: var(--lacivert); color: #fff; font-weight: 600; }
+.sor img { width: 42px; height: 46px; object-fit: contain; }
+.sor:hover { background: #16365F; }
+.ipucu { position: fixed; left: 50%; bottom: 26px; z-index: 6; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); padding: 12px 20px; border-radius: 12px; background: var(--gece); color: #fff; font-weight: 500; transition: opacity .3s; pointer-events: none; }
+.ipucu[hidden] { display: block; opacity: 0; }
+dialog { border: 0; padding: 0; background: #fff; color: inherit; }
+dialog::backdrop { background: rgb(10 24 48 / .6); }
+#kart { margin: 0 0 0 auto; width: min(460px, 100vw); height: 100dvh; max-height: none; overflow-y: auto; }
+#kart img { display: block; width: 100%; height: auto; }
+#asistan { margin: auto 24px 24px auto; width: min(440px, calc(100vw - 24px)); max-height: calc(100dvh - 40px); border-radius: 20px; overflow: hidden; }
+#asistan .ic { display: flex; flex-direction: column; max-height: calc(100dvh - 40px); }
+#asistan .kutu { overflow-y: auto; min-height: 0; } #asistan .kutu img { display: block; width: 100%; height: auto; }
+#asistan .sorular { flex: none; display: grid; gap: 6px; padding: 14px; background: #E6ECF5; }
+#asistan .sorular button { padding: 9px 14px; border: 0; border-radius: 10px; background: #fff; text-align: left; font-weight: 500; font-size: 15px; }
+#asistan .sorular button:hover { background: #F7F1E4; } #asistan .sorular button[aria-pressed="true"] { background: var(--lacivert); color: #fff; }
+.kapat { position: absolute; right: 10px; top: 10px; z-index: 2; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--gece); color: #fff; font-size: 22px; line-height: 1; }
+#kart .kapat { position: sticky; float: right; margin: 28px 22px -72px 0; }
+@media (max-width: 1180px) { .roller { display: none; } .cubuk label { display: block; } }
+@media (max-width: 759px) { .cubuk { gap: 14px; padding: 0 14px; } .sor { right: 14px; bottom: calc(18px + 18.2vw); padding: 5px; } .sor span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .ipucu { bottom: calc(30px + 18.2vw); width: calc(100vw - 100px); left: 16px; transform: none; font-size: 15px; } #asistan { margin: auto auto 12px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="cubuk" id="cubuk">
+  <a href="../">Tanıtıma Dön</a>
+  <nav class="roller" id="roller" aria-label="Siteye kimin gözünden bakılsın"></nav>
+  <label><select id="rolSec" aria-label="Siteye kimin gözünden bakılsın"></select></label>
+</header>
+<main id="ekran" aria-live="polite"></main>
+<nav class="altmenu" id="altmenu" aria-label="Alt menü" hidden></nav>
+<button class="sor" id="sor" type="button"><img src="../gorsel/baykus.webp" alt=""><span>Ne Arıyorsunuz?</span></button>
+<p class="ipucu" id="ipucu" role="status" hidden></p>
+<dialog id="kart" aria-label="Öğrenci kartı"><button class="kapat" type="button" aria-label="Kapat">✕</button><img alt="Öğrenci kartı: deneme kaydı"></dialog>
+<dialog id="asistan" aria-label="Kampüs Asistanı"><div class="ic"><button class="kapat" type="button" aria-label="Kapat">✕</button><div class="kutu"><img alt=""></div><div class="sorular"></div></div></dialog>
+<noscript><p style="padding:24px">Gezinti için tarayıcınızda JavaScript açık olmalı. <a href="../">Tanıtım sayfasına dönün</a>.</p></noscript>
+<script>
+"use strict";
+// Bu sayfada sitenin kodu yoktur: ekran görüntüleri ve görüntüler üzerindeki tıklama yerleri gösterilir.
+const AD = { ogrenci: "Öğrenci", danisman: "Danışman", ogretim: "Öğretim Elemanı", komisyon: "Komisyon", baskan: "Bölüm Başkanı", kalite: "Kalite Sorumlusu", yonetici: "Sistem Yöneticisi" };
+const $ = s => document.querySelector(s), ekran = $("#ekran"), telefon = matchMedia("(max-width: 759px)");
+let V = null, simdi = "", sira = 0, ipucuZaman = 0;
+const cihaz = () => telefon.matches ? "m" : "d", resim = d => `g/${d}.webp`;
+const konum = () => { const [r, ...k] = decodeURIComponent(location.hash.slice(1)).split("/"); const rol = V[r] ? r : "ogrenci"; return [rol, V[r] && k.length ? "/" + k.join("/") : V[rol].ana]; };
+const adres = (rol, yol) => "#" + rol + yol;
+function ipucu(t, sure = 3200) { const p = $("#ipucu"); p.textContent = t; p.hidden = false; clearTimeout(ipucuZaman); ipucuZaman = setTimeout(() => { p.hidden = true; }, sure); }
+function parla() { ekran.classList.add("goster"); setTimeout(() => ekran.classList.remove("goster"), 1100); }
+
+// Tıklama yerleri: [sol, üst, genişlik, yükseklik, hedef, ad]; ölçüler görüntünün kendi pikseliyle, ekranda yüzdeye çevrilir
+function yerler(l, rol, gen, yuk) {
+  return l.map(([x, y, w, h, hedef, ad]) => {
+    const a = document.createElement("a");
+    a.style.cssText = `left:${x / gen * 100}%;top:${y / yuk * 100}%;width:${w / gen * 100}%;height:${h / yuk * 100}%`;
+    a.setAttribute("aria-label", ad || "Aç"); a.dataset.hedef = hedef;
+    a.href = hedef[0] === "/" ? adres(rol, hedef) : "#";
+    return a;
+  });
+}
+async function ciz() {
+  const [rol, yol] = konum(), c = cihaz(), p = V[rol].sayfa[yol]?.[c] || V[rol].sayfa[V[rol].ana][c], n = ++sira;
+  const gen = c === "m" ? 390 : 1280, ileti = yol.startsWith("/~") && simdi.startsWith(rol + "|") && /\/(~|posta)/.test(simdi);
+  const im = p.g.map((d, i) => { const e = new Image(); e.src = resim(d); e.width = gen; e.height = Math.min(2400, p.h - i * 2400); e.draggable = false; e.alt = i ? "" : `${p.t} ekranı, ${AD[rol]} gözünden`; if (i > 1) e.loading = "lazy"; return e; });
+  await Promise.race([im[0].decode().catch(() => {}), new Promise(r => setTimeout(r, 4000))]);
+  if (n !== sira) return;
+  const kaydir = simdi && simdi !== rol + "|" + yol && !ileti; simdi = rol + "|" + yol;
+  ekran.replaceChildren(...im, ...yerler(p.y, rol, gen, p.h));
+  const alt = $("#altmenu"); alt.hidden = !p.alt;
+  if (p.alt) { const e = new Image(); e.src = resim(p.alt.g); e.width = 390; e.height = p.alt.h; e.alt = ""; alt.replaceChildren(e, ...yerler(p.alt.y, rol, 390, p.alt.h)); }
+  if (kaydir) scrollTo(0, 0);
+  document.title = `${p.t}, ${AD[rol]} | Öğrenci Portalı Projesi`;
+  document.querySelectorAll("#roller button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.rol === rol))); $("#rolSec").value = rol;
+  $("#sor").hidden = !V[rol].asistan.length;
+}
+function tikla(e) {
+  const a = e.target.closest("a[data-hedef]"), [rol] = konum();
+  if (!a) { if (e.currentTarget === ekran) { parla(); ipucu("Altın çerçeveli yerler açılır. Diğer düğmeler bu gezintide çalışmaz."); } return; }
+  const h = a.dataset.hedef;
+  if (h[0] === "/") return;
+  e.preventDefault();
+  if (h === "@rol") { const c = $("#cubuk"); c.classList.remove("cagir"); void c.offsetWidth; c.classList.add("cagir"); ipucu("Başka bir kullanıcıya geçmek için üstteki çubuğu kullanın."); }
+  else if (h.startsWith("@kart:")) { const k = V[rol].kart[h.slice(6)], i = $("#kart img"); i.width = k.w; i.height = k.h; i.src = resim(k.g); $("#kart").showModal(); $("#kart").scrollTop = 0; }
+}
+ekran.addEventListener("click", tikla); $("#altmenu").addEventListener("click", tikla);
+// Üzerine gelinen bağlantının ilk görüntüsü önceden indirilir, sayfa beklemeden açılır
+ekran.addEventListener("pointerover", e => { const h = e.target.dataset?.hedef, [rol] = konum(); if (h?.[0] === "/") { const p = V[rol].sayfa[h]?.[cihaz()]; if (p) new Image().src = resim(p.g[0]); } });
+function asistan(i) {
+  const [rol] = konum(), l = V[rol].asistan, im = $("#asistan img"); im.width = l[i].w; im.height = l[i].h; im.src = resim(l[i].g); im.alt = l[i].s ? `Kampüs Asistanı'nın yanıtı: ${l[i].s}` : "Kampüs Asistanı";
+  $("#asistan .sorular").replaceChildren(...l.slice(1).map((x, j) => { const b = document.createElement("button"); b.type = "button"; b.textContent = x.s; b.setAttribute("aria-pressed", String(j + 1 === i)); b.onclick = () => asistan(j + 1); return b; }));
+  $("#asistan .kutu").scrollTop = 0;
+}
+$("#sor").onclick = () => { asistan(0); $("#asistan").showModal(); };
+document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", e => { if (e.target === d || e.target.closest(".kapat")) d.close(); }));
+const rolGec = r => { location.hash = adres(r, V[r].ana); };
+fetch("veri.json").then(r => r.json()).then(v => {
+  V = v;
+  $("#roller").append(...Object.keys(v).map(r => { const b = document.createElement("button"); b.type = "button"; b.textContent = AD[r]; b.dataset.rol = r; b.onclick = () => rolGec(r); return b; }));
+  $("#rolSec").append(...Object.keys(v).map(r => new Option(AD[r], r))); $("#rolSec").onchange = e => rolGec(e.target.value);
+  addEventListener("hashchange", () => { document.querySelectorAll("dialog[open]").forEach(d => d.close()); ciz(); }); telefon.addEventListener("change", ciz);
+  return ciz();
+}).then(() => { setTimeout(parla, 500); ipucu("Menüye ve altın çerçeveli yerlere dokunarak gezin.", 5000); })
+  .catch(() => { ekran.innerHTML = '<p style="padding:40px 24px">Görüntüler yüklenemedi. Bağlantınızı denetleyip sayfayı yenileyin.</p>'; });
+</script>
+</body>
+</html>

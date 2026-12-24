@@ -47,6 +47,9 @@ h1 { font-size: clamp(58px, 8.2vw, 112px); line-height: .92; }
 .pano ol { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 20px 0 0; list-style: none; counter-reset: a; color: var(--acik); font-size: 16px; }
 .pano li { counter-increment: a; } .pano li::before { content: counter(a) ". "; color: var(--acik-altin); font-weight: 600; }
 
+.gez { display: inline-block; margin-top: 28px; padding: 15px 30px; border-radius: 12px; background: var(--altin); color: var(--gece); font-weight: 700; font-size: 19px; text-decoration: none; transition: background-color .2s; }
+.gez:hover { background: var(--acik-altin); }
+
 /* Asistan */
 .asistan { padding: 110px 0; }
 .asistan .ic { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px 72px; align-items: start; }
@@ -99,6 +102,7 @@ footer b { color: #fff; font-size: 18px; } footer p + p { margin-top: 8px; max-w
   <div class="giris-metin">
     <h1>Öğrenci Portalı</h1>
     <p>Öğrenciyi, danışmanı ve bölüm yönetimini tek yerde buluşturuyor. Beş yazılım ajanı da bölümün verisini dönem boyunca izliyor. Birine dokunun, neye baktığını görün.</p>
+    <a class="gez" href="gez/">Siteyi Gezin</a>
   </div>
   <div class="sahne" id="sahne">
     <svg class="yol arka" aria-hidden="true"><path/></svg>
@@ -134,6 +138,7 @@ footer b { color: #fff; font-size: 18px; } footer p + p { margin-top: 8px; max-w
     <dt>Sunucu ve Ajanlar</dt><dd>Python 3.12, FastAPI, Pydantic, SQLite, HTTPX, Beautiful Soup</dd>
     <dt>Yapay Zekâ</dt><dd>Qwen 3.5, Ollama ile bilgisayarın kendisinde çalışıyor. Öğrencinin sorusu dışarı gönderilmiyor.</dd>
     <dt>Arayüz</dt><dd>JavaScript, Tailwind CSS, Lucide simgeleri</dd>
+    <dt>Gezinti</dt><dd><a href="gez/">Siteyi yedi kullanıcının gözünden gezin</a>. Ekran görüntülerinden oluşur, kayıtlar deneme verisidir.</dd>
     <dt>Kaynakça</dt><dd><a href="kaynakca/">Yararlandığım 17 kaynağı görün</a></dd>
     <dt>Kaynak Kod</dt><dd>Kod herkese açık değil. İş görüşmesinde ya da değerlendirmede birlikte inceleyebiliriz.</dd>
   </dl>
