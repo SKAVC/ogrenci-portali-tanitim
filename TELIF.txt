@@ -1,0 +1,7 @@
+© 2026 Kerim AVCI. Tüm hakları saklıdır.
+Bu depodaki metin, tasarım ve görseller izinsiz kopyalanamaz, çoğaltılamaz ve yayımlanamaz.
+Projenin kaynak kodu bu depoda değildir.
+
+Newsreader ve Onest yazı tipleri SIL Open Font License 1.1 ile (yazi klasörü), simgeler Lucide'ın ISC lisansıyla kullanılmıştır.
+
+Bu bir öğrenci projesidir, bir üniversitenin resmî sitesi değildir. Örneklerdeki öğrenci kaydı deneme verisidir.
