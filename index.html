@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A1830">
+<title>Öğrenci Portalı ve Beş Yazılım Ajanı | Kerim AVCI</title>
+<meta name="description" content="Öğrenciyi, danışmanı ve bölüm yönetimini tek yerde buluşturan portal ve bölümün verisini izleyen beş yazılım ajanı. Kerim AVCI'nın öğrenci projesi.">
+<meta property="og:title" content="Öğrenci Portalı ve Beş Yazılım Ajanı">
+<meta property="og:description" content="Kerim AVCI'nın öğrenci projesi.">
+<meta property="og:image" content="https://skavc.github.io/ogrenci-portali-tanitim/gorsel/kapak.png">
+<link rel="icon" href="gorsel/baykus.webp">
+<style>
+@font-face { font-family: Newsreader; font-weight: 500; font-display: swap; src: url(yazi/newsreader-latin-opsz-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F; }
+@font-face { font-family: Newsreader; font-weight: 500; font-display: swap; src: url(yazi/newsreader-latin-ext-opsz-normal.woff2) format("woff2"); unicode-range: U+0100-0130, U+0132-02BA; }
+@font-face { font-family: Onest; font-weight: 100 900; font-display: swap; src: url(yazi/onest-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F; }
+@font-face { font-family: Onest; font-weight: 100 900; font-display: swap; src: url(yazi/onest-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-0130, U+0132-02BA; }
+:root { --gece: #0A1830; --lacivert: #1D4677; --altin: #C8963E; --acik-altin: #E9C77E; --kagit: #F2F5FA; --metin: #1C2A3E; --soluk: #51627A; --acik: #C9D4E5; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font: 400 18px/1.6 Onest, system-ui, sans-serif; color: var(--metin); background: var(--kagit); -webkit-text-size-adjust: 100%; }
+h1, h2, .soru { font-family: Newsreader, Georgia, serif; font-weight: 500; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: clamp(36px, 5vw, 58px); line-height: 1.05; color: #0E2747; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+.ic { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+:focus-visible { outline: 3px solid var(--altin); outline-offset: 4px; }
+
+/* Giriş: baykuşun çevresinde dönen beş ajan; dokunulan ajan öne gelir, sorusu solda yazar */
+.giris { background: var(--gece); color: #fff; overflow: hidden; }
+.giris .ic { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); grid-template-rows: auto 1fr; gap: 0 40px; min-height: min(100vh, 860px); padding-top: 72px; padding-bottom: 56px; }
+h1 { font-size: clamp(58px, 8.2vw, 112px); line-height: .92; }
+.giris-metin p { margin-top: 24px; max-width: 40ch; font-size: 20px; color: var(--acik); }
+.sahne { grid-column: 2; grid-row: 1 / span 2; position: relative; align-self: center; width: 100%; aspect-ratio: 1 / .92; }
+.sahne img { position: absolute; left: 50%; top: 6%; width: 58%; height: auto; transform: translateX(-50%); z-index: 2; }
+.sahne svg.yol { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--altin); }
+.yol.arka { z-index: 0; opacity: .45; } .yol.on { z-index: 3; pointer-events: none; }
+.ajan { position: absolute; left: 50%; top: 66%; width: 112px; margin: -36px 0 0 -56px; padding: 0; border: 0; background: none; color: #fff; text-align: center; will-change: transform; -webkit-tap-highlight-color: transparent; }
+.ajan i { display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto 6px; border-radius: 50%; background: #16365F; border: 2px solid var(--altin); color: var(--acik-altin); transition: background-color .25s, color .25s; }
+.ajan svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ajan span { display: inline-block; padding: 1px 10px; border-radius: 6px; background: var(--gece); font-weight: 600; font-size: 17px; }
+.ajan:hover i { background: #22508A; }
+.ajan[aria-pressed="true"] i { background: var(--altin); color: var(--gece); }
+.ajan[aria-pressed="true"] span { background: var(--altin); color: var(--gece); }
+.pano { align-self: end; margin-top: 44px; padding-top: 26px; border-top: 2px solid var(--altin); min-height: 268px; }
+.pano .kim { color: var(--acik-altin); font-weight: 600; }
+.pano .soru { margin-top: 8px; font-size: clamp(25px, 2.5vw, 33px); line-height: 1.2; }
+.pano ol { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 20px 0 0; list-style: none; counter-reset: a; color: var(--acik); font-size: 16px; }
+.pano li { counter-increment: a; } .pano li::before { content: counter(a) ". "; color: var(--acik-altin); font-weight: 600; }
+
+/* Asistan */
+.asistan { padding: 110px 0; }
+.asistan .ic { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px 72px; align-items: start; }
+.asistan p.ac { margin-top: 20px; max-width: 46ch; }
+.sorular { display: grid; gap: 10px; margin-top: 30px; }
+.sorular button { padding: 15px 20px; border: 2px solid #C3D0E2; border-radius: 16px 16px 16px 4px; background: #fff; text-align: left; font-weight: 500; transition: border-color .2s; }
+.sorular button:hover { border-color: var(--lacivert); }
+.sorular button[aria-pressed="true"] { border-color: var(--lacivert); background: var(--lacivert); color: #fff; }
+.sohbet { display: flex; flex-direction: column; gap: 18px; min-height: 420px; padding: 30px; border-radius: 28px; background: #fff; border: 1px solid #D9E1EC; }
+.balon { max-width: 86%; padding: 15px 20px; line-height: 1.55; }
+.ben { align-self: flex-end; border-radius: 20px 20px 4px 20px; background: var(--lacivert); color: #fff; }
+.o { align-self: flex-start; border-radius: 20px 20px 20px 4px; background: #EEF2F8; }
+.o small { display: block; margin-top: 10px; font-size: 15px; color: var(--soluk); }
+.bekle { display: flex; gap: 6px; padding: 22px 20px; } .bekle b { width: 9px; height: 9px; border-radius: 50%; background: var(--soluk); animation: zipla .9s infinite; } .bekle b:nth-child(2) { animation-delay: .12s; } .bekle b:nth-child(3) { animation-delay: .24s; }
+@keyframes zipla { 30% { transform: translateY(-7px); } 60% { transform: none; } }
+
+/* Karar yolu */
+.karar { background: #0E2747; color: #fff; padding: 100px 0; }
+.karar h2 { color: #fff; max-width: 17ch; }
+.karar ol { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 60px; list-style: none; counter-reset: k; border-top: 3px solid var(--altin); }
+.karar li { position: relative; counter-increment: k; padding: 38px 26px 0 0; }
+.karar li::before { content: counter(k); position: absolute; top: -20px; left: 0; display: grid; place-items: center; width: 37px; height: 37px; border-radius: 50%; background: var(--altin); color: var(--gece); font-weight: 700; }
+.karar b { display: block; font-size: 21px; } .karar li p { margin-top: 6px; color: var(--acik); font-size: 17px; }
+
+.yapim { padding: 110px 0 100px; }
+.yapim .buyuk { max-width: 27ch; }
+.yapim dl { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 32px; margin-top: 52px; }
+.yapim dt, .yapim dd { padding: 20px 0; border-top: 1px solid #CBD6E5; } .yapim dt { font-weight: 600; color: #0E2747; } .yapim dd { max-width: 66ch; }
+.yapim dd a { font-weight: 600; color: var(--lacivert); text-decoration-color: var(--altin); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+footer { background: var(--gece); color: var(--acik); font-size: 16px; padding: 36px 0 44px; }
+footer b { color: #fff; font-size: 18px; } footer p + p { margin-top: 8px; max-width: 80ch; }
+
+@media (max-width: 900px) {
+  .giris .ic { display: block; min-height: 0; padding-top: 44px; padding-bottom: 40px; }
+  .giris-metin p { font-size: 18px; }
+  .sahne { max-width: 520px; margin: 22px auto 0; aspect-ratio: 1 / .98; }
+  .ajan { width: 92px; margin: -28px 0 0 -46px; } .ajan i { width: 56px; height: 56px; margin-bottom: 3px; } .ajan svg { width: 25px; height: 25px; } .ajan span { font-size: 15px; padding: 0 7px; }
+  .pano { margin-top: 26px; padding-top: 20px; min-height: 300px; }
+  .asistan, .karar, .yapim { padding: 72px 0; }
+  .asistan .ic { grid-template-columns: 1fr; } .sohbet { padding: 18px; min-height: 460px; border-radius: 22px; } .balon { max-width: 94%; }
+  .karar ol { grid-template-columns: 1fr; margin-top: 40px; border-top: 0; border-left: 3px solid var(--altin); margin-left: 18px; }
+  .karar li { padding: 0 0 34px 38px; } .karar li:last-child { padding-bottom: 0; } .karar li::before { left: -20px; top: -3px; }
+  .yapim dl { grid-template-columns: 1fr; margin-top: 36px; } .yapim dt { padding-bottom: 0; } .yapim dd { border-top: 0; padding-top: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="giris"><div class="ic">
+  <div class="giris-metin">
+    <h1>Öğrenci Portalı</h1>
+    <p>Öğrenciyi, danışmanı ve bölüm yönetimini tek yerde buluşturuyor. Beş yazılım ajanı da bölümün verisini dönem boyunca izliyor. Birine dokunun, neye baktığını görün.</p>
+  </div>
+  <div class="sahne" id="sahne">
+    <svg class="yol arka" aria-hidden="true"><path/></svg>
+    <img src="gorsel/baykus.webp" width="520" height="579" alt="Projenin maskotu: mezuniyet kepli, altın gözlüklü mavi baykuş">
+    <svg class="yol on" aria-hidden="true"><path/></svg>
+  </div>
+  <div class="pano" id="pano"><p class="kim"></p><p class="soru"></p><ol></ol></div>
+</div></header>
+
+<main>
+<section class="asistan"><div class="ic">
+  <div>
+    <h2>Öğrenci Sorar, Yanıt Kayıttan Gelir</h2>
+    <p class="ac">Soruyu bilgisayarda çalışan yapay zekâ anlıyor. Ders, saat ve tarih bilgisi ise öğrencinin kaydından okunuyor, uydurulmuyor. Bir soru seçin.</p>
+    <div class="sorular" id="sorular"></div>
+  </div>
+  <div class="sohbet" id="sohbet" aria-live="polite"></div>
+</div></section>
+
+<section class="karar"><div class="ic">
+  <h2>Ajan Önerir, Kararı Kişi Verir</h2>
+  <ol>
+    <li><b>Veriyi Okur</b><p>Dönemin takvimine göre hangi kontrolün sırası geldiyse onun tablolarını açar.</p></li>
+    <li><b>Sorunu Bulur</b><p>Olası nedenleri tek tek veriyle dener, tutmayanları eler.</p></li>
+    <li><b>Sonucu Doğrular</b><p>Aynı değer ikinci bir yoldan yeniden hesaplanır ve karşılaştırılır.</p></li>
+    <li><b>Yetkiliye Sunar</b><p>Öneriyi yetkili kişi kabul eder ya da reddeder. Karar, gerekçesiyle kayda geçer.</p></li>
+  </ol>
+</div></section>
+
+<section class="yapim"><div class="ic">
+  <h2 class="buyuk">Beş Ajan, 20 Kontrol, Yedi Kullanıcı Rolü ve 1121 Otomatik Test</h2>
+  <dl>
+    <dt>Sunucu ve Ajanlar</dt><dd>Python 3.12, FastAPI, Pydantic, SQLite, HTTPX, Beautiful Soup</dd>
+    <dt>Yapay Zekâ</dt><dd>Qwen 3.5, Ollama ile bilgisayarın kendisinde çalışıyor. Öğrencinin sorusu dışarı gönderilmiyor.</dd>
+    <dt>Arayüz</dt><dd>JavaScript, Tailwind CSS, Lucide simgeleri</dd>
+    <dt>Kaynakça</dt><dd><a href="kaynakca/">Yararlandığım 17 kaynağı görün</a></dd>
+    <dt>Kaynak Kod</dt><dd>Kod herkese açık değil. İş görüşmesinde ya da değerlendirmede birlikte inceleyebiliriz.</dd>
+  </dl>
+</div></section>
+</main>
+<footer><div class="ic">
+  <p><b>Kerim AVCI</b></p>
+  <p>Bilgisayar Programcılığı öğrenci projesi, 2026. <a href="https://github.com/SKAVC">GitHub profilim</a></p>
+  <p>© 2026 Kerim AVCI. Tüm hakları saklıdır. Bu sayfa bir öğrenci projesini tanıtır, bir üniversitenin resmî sitesi değildir. Örneklerdeki öğrenci kaydı deneme verisidir.</p>
+</div></footer>
+
+<script>
+"use strict";
+const AJANLAR = [
+  ["Gözcü", "Öğrenci İlerleme Ajanı", "Öğrencilerin notları yıllara göre düşüyor mu? Düşüyorsa nedeni ne ve ne yapılmalı?", ["Veriyi Alır", "Yılları Karşılaştırır", "Nedenini Arar", "Çözüm Önerir"],
+    '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>'],
+  ["Köprü", "Geçiş ve İntibak Ajanı", "Başka bir bölümden gelen öğrencinin dosyası zamanında ve doğru sonuçlanıyor mu?", ["Dosyayı Alır", "Belgeleri Denetler", "Süreyi Ölçer", "Öneri Yazar"],
+    '<path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/>'],
+  ["Pusula", "Akademik Danışmanlık Ajanı", "Her öğrencinin bir danışmanı var mı? Danışmana yazan öğrenci zamanında yanıt alıyor mu?", ["Veriyi Alır", "Süreleri Sayar", "Ders Planına Bakar", "Hatırlatır, Öneri Yazar"],
+    '<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/>'],
+  ["Terazi", "Ölçme ve Değerlendirme Ajanı", "Sınav öğrenciyi adil ölçtü mü? Hatalı bir soru ya da yanlış hesaplanan bir not var mı?", ["Puanları Alır", "Her Soruyu İnceler", "Not Hesabını Denetler", "Öneri Yazar"],
+    '<path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/>'],
+  ["Mihenk", "Program Çıktıları Ajanı", "Programın “mezunlarımız şunları yapabilir” diye verdiği sözleri dersler gerçekten karşılıyor mu?", ["Bilgi Paketini Okur", "Eşleştirir", "Tutarlılığı Denetler", "Öneri Yazar"],
+    '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>']
+];
+const SOHBET = [
+  ["Bu dönem Görsel Programlama-II dersine yazılabilir miyim?", "Görsel Programlama-II dersinin ön koşulu yok. Ancak dersin Salı 10:00–12:00 saati, bu dönem kayıtlı olduğun Programlama Temelleri dersiyle çakışıyor; iki derse aynı anda devam edemezsin. Bu ders yeniden 2027 Güz döneminde açılıyor. Bu dönemin ekle-bırak süresi 2 Ekim 2026 tarihinde bitti; dönem içinde ders eklenemez. Kararı danışmanın verir; istersen soruyu ona doğrudan iletebilirsin.", "Notlardan, ön koşullardan ve akademik takvimden okundu"],
+  ["Yarın derste ne var?", "Yarın (17 Aralık 2026 Perşembe) derslerin: 10:00–12:00 Sistem Analizi ve Tasarımı.", "Ders programından okundu"],
+  ["Bu hafta sınavım var mı?", "Yarıyıl sonu (final) sınavları 19 gün sonra başlıyor. Başlangıç 4 Ocak 2027, bitiş 17 Ocak 2027.", "Akademik takvimden okundu"],
+];
+const $ = s => document.querySelector(s);
+const SAKIN = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// ---- yörünge: ajanlar eğik bir elips üzerinde döner; öndekiler büyür ve baykuşun önünden, arkadakiler arkasından geçer
+const sahne = $("#sahne"), EGIM = -0.16, ADIM = Math.PI * 2 / AJANLAR.length;
+const dugmeler = AJANLAR.map(([ad, , , , ikon], i) => {
+  const b = document.createElement("button");
+  b.className = "ajan"; b.type = "button";
+  b.innerHTML = `<i><svg viewBox="0 0 24 24" aria-hidden="true">${ikon}</svg></i><span>${ad}</span>`;
+  b.onclick = () => sec(i, true);
+  sahne.append(b); return b;
+});
+let aci = 0, hedef = null, secili = 0, dokunuldu = false, gorunur = true;
+const nokta = t => {
+  const rx = sahne.clientWidth * (innerWidth < 900 ? .39 : .43), ry = sahne.clientHeight * .2, x = Math.cos(t) * rx, y = Math.sin(t) * ry;
+  return [x * Math.cos(EGIM) - y * Math.sin(EGIM), x * Math.sin(EGIM) + y * Math.cos(EGIM), Math.sin(t)];
+};
+function diz() {
+  dugmeler.forEach((b, i) => {
+    const [x, y, d] = nokta(Math.PI / 2 + aci + i * ADIM), o = .74 + .26 * (d + 1) / 2;
+    b.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${o.toFixed(3)})`;
+    b.style.zIndex = d > -.12 ? 4 + Math.round(d * 5 + 1) : 1;
+  });
+}
+function yolCiz() {
+  const cx = sahne.clientWidth / 2, cy = sahne.clientHeight * .66;
+  const ciz = (a, b) => { let s = ""; for (let k = 0; k <= 48; k++) { const [x, y] = nokta(a + (b - a) * k / 48); s += `${k ? "L" : "M"}${(cx + x).toFixed(1)} ${(cy + y).toFixed(1)}`; } return s; };
+  $(".yol.arka path").setAttribute("d", ciz(Math.PI, Math.PI * 2)); $(".yol.on path").setAttribute("d", ciz(0, Math.PI));
+  document.querySelectorAll(".yol path").forEach(p => p.setAttribute("stroke-width", "2"));
+}
+function sec(i, kisi) {
+  secili = i;
+  if (kisi) dokunuldu = true;
+  const [ad, unvan, soru, adimlar] = AJANLAR[i], p = $("#pano");
+  p.querySelector(".kim").textContent = `${ad}, ${unvan}`; p.querySelector(".soru").textContent = soru;
+  p.querySelector("ol").replaceChildren(...adimlar.map(a => Object.assign(document.createElement("li"), { textContent: a })));
+  dugmeler.forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
+  if (kisi) p.setAttribute("aria-live", "polite");
+  let h = -i * ADIM; while (h - aci > Math.PI) h -= Math.PI * 2; while (h - aci < -Math.PI) h += Math.PI * 2;
+  if (SAKIN) { aci = h; diz(); } else hedef = kisi ? h : null;
+}
+let once = 0;
+function don(z) {
+  const dt = Math.min(50, z - once); once = z;
+  if (hedef != null) { aci += (hedef - aci) * (1 - Math.exp(-dt / 170)); if (Math.abs(hedef - aci) < .001) { aci = hedef; hedef = null; } diz(); }
+  else if (!dokunuldu) { aci -= dt * .00016; diz(); }
+  if (gorunur && !(dokunuldu && hedef == null)) requestAnimationFrame(don); else calisiyor = false;
+}
+let calisiyor = false;
+const basla = () => { if (!SAKIN && !calisiyor && gorunur) { calisiyor = true; once = performance.now(); requestAnimationFrame(don); } };
+new IntersectionObserver(([e]) => { gorunur = e.isIntersecting; basla(); }).observe(sahne);
+sahne.addEventListener("click", basla);
+addEventListener("resize", () => { yolCiz(); diz(); });
+sec(0); yolCiz(); diz(); basla();
+
+// ---- asistan: üç gerçek yanıt
+let sira = 0;
+const balon = (sinif, ic) => { const b = document.createElement("div"); b.className = "balon " + sinif; b.append(...ic); return b; };
+function sor(i, hemen) {
+  const [s, y, k] = SOHBET[i], n = ++sira, yer = $("#sohbet");
+  document.querySelectorAll("#sorular button").forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
+  const bekle = balon("o bekle", [0, 1, 2].map(() => document.createElement("b")));
+  yer.replaceChildren(balon("ben", [s]), bekle);
+  setTimeout(() => { if (n === sira) bekle.replaceWith(balon("o", [y, Object.assign(document.createElement("small"), { textContent: k })])); }, hemen || SAKIN ? 0 : 700);
+}
+$("#sorular").append(...SOHBET.map(([s], i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = s; b.onclick = () => sor(i); return b; }));
+sor(0, true);
+</script>
+</body>
+</html>
