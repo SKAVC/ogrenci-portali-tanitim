@@ -37,7 +37,7 @@ h1 { font-size: clamp(58px, 8.2vw, 112px); line-height: .92; }
 .ajan { position: absolute; left: 50%; top: 66%; width: 112px; margin: -36px 0 0 -56px; padding: 0; border: 0; background: none; color: #fff; text-align: center; will-change: transform; -webkit-tap-highlight-color: transparent; }
 .ajan i { display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto 6px; border-radius: 50%; background: #16365F; border: 2px solid var(--altin); color: var(--acik-altin); transition: background-color .25s, color .25s; }
 .ajan svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.ajan span { display: inline-block; padding: 1px 10px; border-radius: 6px; background: var(--gece); font-weight: 600; font-size: 17px; }
+.ajan span { display: inline-block; padding: 3px 10px; border-radius: 6px; background: var(--gece); font-weight: 600; font-size: 17px; line-height: 1.15; }
 .ajan:hover i { background: #22508A; }
 .ajan[aria-pressed="true"] i { background: var(--altin); color: var(--gece); }
 .ajan[aria-pressed="true"] span { background: var(--altin); color: var(--gece); }
@@ -86,8 +86,8 @@ footer b { color: #fff; font-size: 18px; } footer p + p { margin-top: 8px; max-w
   .giris .ic { display: block; min-height: 0; padding-top: 44px; padding-bottom: 40px; }
   .giris-metin p { font-size: 18px; }
   .sahne { max-width: 520px; margin: 22px auto 0; aspect-ratio: 1 / .98; }
-  .ajan { width: 92px; margin: -28px 0 0 -46px; } .ajan i { width: 56px; height: 56px; margin-bottom: 3px; } .ajan svg { width: 25px; height: 25px; } .ajan span { font-size: 15px; padding: 0 7px; }
-  .pano { margin-top: 26px; padding-top: 20px; min-height: 300px; }
+  .ajan { width: 92px; margin: -28px 0 0 -46px; } .ajan i { width: 56px; height: 56px; margin-bottom: 3px; } .ajan svg { width: 25px; height: 25px; } .ajan span { font-size: 14px; padding: 2px 6px; }
+  .pano { margin-top: 44px; padding-top: 20px; min-height: 300px; }
   .asistan, .karar, .yapim { padding: 72px 0; }
   .asistan .ic { grid-template-columns: 1fr; } .sohbet { padding: 18px; min-height: 460px; border-radius: 22px; } .balon { max-width: 94%; }
   .karar ol { grid-template-columns: 1fr; margin-top: 40px; border-top: 0; border-left: 3px solid var(--altin); margin-left: 18px; }
@@ -134,7 +134,7 @@ footer b { color: #fff; font-size: 18px; } footer p + p { margin-top: 8px; max-w
 </div></section>
 
 <section class="yapim"><div class="ic">
-  <h2 class="buyuk">Beş Ajan, 20 Kontrol, Yedi Kullanıcı Rolü ve 1121 Otomatik Test</h2>
+  <h2 class="buyuk">Beş Ajan, 20 Kontrol, Yedi Kullanıcı Rolü ve 1357 Otomatik Test</h2>
   <dl>
     <dt>Sunucu ve Ajanlar</dt><dd>Python 3.12, FastAPI, Pydantic, SQLite, HTTPX, Beautiful Soup</dd>
     <dt>Yapay Zekâ</dt><dd>Qwen 3.5, Ollama ile bilgisayarın kendisinde çalışıyor. Öğrencinin sorusu dışarı gönderilmiyor.</dd>
@@ -154,15 +154,15 @@ footer b { color: #fff; font-size: 18px; } footer p + p { margin-top: 8px; max-w
 <script>
 "use strict";
 const AJANLAR = [
-  ["Gözcü", "Öğrenci İlerleme Ajanı", "Öğrencilerin notları yıllara göre düşüyor mu? Düşüyorsa nedeni ne ve ne yapılmalı?", ["Veriyi Alır", "Yılları Karşılaştırır", "Nedenini Arar", "Çözüm Önerir"],
-    '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>'],
-  ["Köprü", "Geçiş ve İntibak Ajanı", "Başka bir bölümden gelen öğrencinin dosyası zamanında ve doğru sonuçlanıyor mu?", ["Dosyayı Alır", "Belgeleri Denetler", "Süreyi Ölçer", "Öneri Yazar"],
+  ["Öğrenci Başarısı", "Öğrenci Başarısı Ajanı", "Öğrencilerin notları yıllara göre düşüyor mu? Düşüyorsa nedeni ne ve ne yapılmalı?", ["Veriyi Alır", "Yılları Karşılaştırır", "Nedenini Arar", "Çözüm Önerir"],
+    '<path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/>'],
+  ["Geçiş ve İntibak", "Geçiş ve İntibak Ajanı", "Başka bir bölümden gelen öğrencinin dosyası zamanında ve doğru sonuçlanıyor mu?", ["Dosyayı Alır", "Belgeleri Denetler", "Süreyi Ölçer", "Öneri Yazar"],
     '<path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/>'],
-  ["Pusula", "Akademik Danışmanlık Ajanı", "Her öğrencinin bir danışmanı var mı? Danışmana yazan öğrenci zamanında yanıt alıyor mu?", ["Veriyi Alır", "Süreleri Sayar", "Ders Planına Bakar", "Hatırlatır, Öneri Yazar"],
-    '<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/>'],
-  ["Terazi", "Ölçme ve Değerlendirme Ajanı", "Sınav öğrenciyi adil ölçtü mü? Hatalı bir soru ya da yanlış hesaplanan bir not var mı?", ["Puanları Alır", "Her Soruyu İnceler", "Not Hesabını Denetler", "Öneri Yazar"],
+  ["Danışmanlık", "Danışmanlık Ajanı", "Her öğrencinin bir danışmanı var mı? Danışmana yazan öğrenci zamanında yanıt alıyor mu?", ["Veriyi Alır", "Süreleri Sayar", "Ders Planına Bakar", "Hatırlatır, Öneri Yazar"],
+    '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>'],
+  ["Sınav ve Ölçme", "Sınav ve Ölçme Ajanı", "Sınav öğrenciyi adil ölçtü mü? Hatalı bir soru ya da yanlış hesaplanan bir not var mı?", ["Puanları Alır", "Her Soruyu İnceler", "Not Hesabını Denetler", "Öneri Yazar"],
     '<path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/>'],
-  ["Mihenk", "Program Çıktıları Ajanı", "Programın “mezunlarımız şunları yapabilir” diye verdiği sözleri dersler gerçekten karşılıyor mu?", ["Bilgi Paketini Okur", "Eşleştirir", "Tutarlılığı Denetler", "Öneri Yazar"],
+  ["Program Çıktıları", "Program Çıktıları Ajanı", "Programın “mezunlarımız şunları yapabilir” diye verdiği sözleri dersler gerçekten karşılıyor mu?", ["Bilgi Paketini Okur", "Eşleştirir", "Tutarlılığı Denetler", "Öneri Yazar"],
     '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>']
 ];
 const SOHBET = [
@@ -184,7 +184,7 @@ const dugmeler = AJANLAR.map(([ad, , , , ikon], i) => {
 });
 let aci = 0, hedef = null, secili = 0, dokunuldu = false, gorunur = true;
 const nokta = t => {
-  const rx = sahne.clientWidth * (innerWidth < 900 ? .39 : .43), ry = sahne.clientHeight * .2, x = Math.cos(t) * rx, y = Math.sin(t) * ry;
+  const rx = sahne.clientWidth * (innerWidth < 900 ? .39 : .43), ry = sahne.clientHeight * (innerWidth < 900 ? .27 : .2), x = Math.cos(t) * rx, y = Math.sin(t) * ry;
   return [x * Math.cos(EGIM) - y * Math.sin(EGIM), x * Math.sin(EGIM) + y * Math.cos(EGIM), Math.sin(t)];
 };
 function diz() {
@@ -203,8 +203,8 @@ function yolCiz() {
 function sec(i, kisi) {
   secili = i;
   if (kisi) dokunuldu = true;
-  const [ad, unvan, soru, adimlar] = AJANLAR[i], p = $("#pano");
-  p.querySelector(".kim").textContent = `${ad}, ${unvan}`; p.querySelector(".soru").textContent = soru;
+  const [, unvan, soru, adimlar] = AJANLAR[i], p = $("#pano");
+  p.querySelector(".kim").textContent = unvan; p.querySelector(".soru").textContent = soru;
   p.querySelector("ol").replaceChildren(...adimlar.map(a => Object.assign(document.createElement("li"), { textContent: a })));
   dugmeler.forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
   if (kisi) p.setAttribute("aria-live", "polite");
